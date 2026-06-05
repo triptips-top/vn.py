@@ -8,20 +8,7 @@ from vnpy.trader.constant import OptionType
 def run(engine: ScriptEngine):
     # 订阅所有主力合约
     vt_symbols = [
-        "bu2609.SHFE",
-        "rb2610.SHFE",
-        "ao2609.SHFE",
-        "sp2609.SHFE",
-        "FG609.CZCE",
-        "TA609.CZCE",
-        "RM609.CZCE",
-        "MA609.CZCE",
-        "SA609.CZCE",
-        "SR609.CZCE",
         "m2609.DCE",
-        "c2607.DCE",
-        "p2609.DCE",
-        "eb2607.DCE",
     ]
     engine.subscribe(vt_symbols)
     sleep(5)  # 糟糕的设计 等待订阅完成
