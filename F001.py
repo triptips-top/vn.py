@@ -63,7 +63,7 @@ def run(engine: ScriptEngine):
         engine.subscribe([p.vt_symbol for p in put[:3]])
         sleep(5)  # 糟糕的设计 等待订阅完成
 
-        # 计算CALL价差
+        # 获得CALL价格
         c0_tick = engine.get_tick(call[0].vt_symbol)
         assert isinstance(c0_tick, TickData)
         c1_tick = engine.get_tick(call[1].vt_symbol)
@@ -75,7 +75,7 @@ def run(engine: ScriptEngine):
         assert call[1].option_strike is not None
         assert call[2].option_strike is not None
 
-        # 计算PUT价差
+        # 获得PUT价格
         p0_tick = engine.get_tick(put[0].vt_symbol)
         assert isinstance(p0_tick, TickData)
         p1_tick = engine.get_tick(put[1].vt_symbol)
@@ -89,6 +89,7 @@ def run(engine: ScriptEngine):
 
         engine.write_log(f"-------- {vt_symbol} {tick.last_price} --------")
 
+        # 计算一档价差
         engine.write_log(
             f"{c0_tick.symbol} {c0_tick.ask_price_1} | {c1_tick.symbol} {c1_tick.bid_price_1} | {c0_tick.ask_price_1-c1_tick.bid_price_1} {call[1].option_strike-call[0].option_strike} {(c0_tick.ask_price_1-c1_tick.bid_price_1)/(call[1].option_strike-call[0].option_strike)*100}%"
         )
@@ -96,6 +97,7 @@ def run(engine: ScriptEngine):
             f"{p0_tick.symbol} {p0_tick.ask_price_1} | {p1_tick.symbol} {p1_tick.bid_price_1} | {p0_tick.ask_price_1-p1_tick.bid_price_1} {put[0].option_strike-put[1].option_strike} {(p0_tick.ask_price_1-p1_tick.bid_price_1)/(put[0].option_strike-put[1].option_strike)*100}%"
         )
 
+        # 计算二档价差
         engine.write_log(
             f"{c0_tick.symbol} {c0_tick.ask_price_1} | {c2_tick.symbol} {c2_tick.bid_price_1} | {c0_tick.ask_price_1-c2_tick.bid_price_1} {call[2].option_strike-call[0].option_strike} {(c0_tick.ask_price_1-c2_tick.bid_price_1)/(call[2].option_strike-call[0].option_strike)*100}%"
         )
